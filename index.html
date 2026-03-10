@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fun Question Time!</title>
+    <style>
+        :root {
+            --cute-pink: #ff85a1;
+            --bg-color: #fffaf0;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            background-color: var(--bg-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            max-width: 600px;
+            padding: 20px;
+        }
+
+        .question-text {
+            font-size: 2.5rem;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .main-gif {
+            width: 250px;
+            height: 250px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+        }
+
+        .button-group {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 50px;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Bouncy transition */
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .btn-yes {
+            background-color: var(--cute-pink);
+            color: white;
+            z-index: 100;
+        }
+
+        .btn-no {
+            background-color: #ddd;
+            color: #555;
+        }
+
+        /* Success State */
+        .success-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(255, 250, 240, 0.95);
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+
+        .yay-text {
+            font-size: 3rem;
+            color: var(--cute-pink);
+            font-weight: bold;
+            text-align: center;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="mainContainer">
+        <img id="mainGif" class="main-gif" src="https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExNmtlNDFwcDJ4c2NldmVsOTFiZnRrZHoweWhhcTA1bW5jdGhwZjVtbSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/9Y1LEFKsbbP4hrLgV3/giphy.gif" alt="Panda">
+        <h1 class="question-text">I Want to Hug You So Much Tightly Will You Allow Me💖</h1>
+        
+        <div class="button-group">
+            <button id="yesBtn" class="btn btn-yes">Kha 💕</button>
+            <button id="noBtn" class="btn btn-no">Naaaa</button>
+        </div>
+    </div>
+
+    <div class="success-overlay" id="successOverlay">
+        <img width="300" src="https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExMzE5enN2azliZHN5Y3JxYzJ3bWYxeTVuaHVrNW10YWZsMHkxb3htNCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/358h1Agauz5Y6T4ddl/giphy.gif">
+        <p class="yay-text">Ahaaa! Akhir Kaar Thank You So Muchhhh ✨💖</p>
+    </div>
+
+    <script>
+        let clickCount = 0;
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const mainGif = document.getElementById('mainGif');
+        const successOverlay = document.getElementById('successOverlay');
+
+        const sadGifs = [
+            "https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExcDFyNjczY3Zxbzg1cjIydGRxdGI0MGZybDdyMnAzbHp1YXp3cDRjaCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/SHdwS47nztG2MHCOTH/giphy.gif",
+            "https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExZmcwMnZ4ZmJhamM5ejVleWdnbTcxcXBzZnF1aGZzNXIxZ291bGltaCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/NBs1mJNW8qCPrsauIN/giphy.gif"
+        ];
+
+        noBtn.addEventListener('click', () => {
+            clickCount++;
+            
+            // Switch to sad GIF
+            mainGif.src = sadGifs[0];
+            
+            if (clickCount < 6) {
+
+                if(clickCount>3){
+                    mainGif.src=sadGifs[1];
+                }
+                // MODERATE GROWTH MATH:
+                // Increase scale by 40% each click (1.4, 1.8, 2.2, etc.)
+                let newScale = 1 + (clickCount * 0.4);
+                yesBtn.style.transform = `scale(${newScale})`;
+                
+                // Move the No button slightly away
+                let moveX = clickCount * 20;
+                noBtn.style.transform = `translateX(${moveX}px)`;
+
+                // Change No button text to be more persuasive
+                const texts = ["Mari Khair de Kna", "Lag Soch Pe Oka", "Domra Oam Ma Klakiga kna", "Wa Bus ka Raza Sha Kna", "Marii Yaao knaa"];
+                noBtn.innerText = texts[clickCount - 1] || "No";
+            } 
+            else {
+                // FULL SCREEN TAKEOVER (6th click)
+                yesBtn.style.position = 'fixed';
+                yesBtn.style.top = '0';
+                yesBtn.style.left = '0';
+                yesBtn.style.width = '100vw';
+                yesBtn.style.height = '100vh';
+                yesBtn.style.borderRadius = '0';
+                yesBtn.style.fontSize = '5rem';
+                yesBtn.style.display = 'flex';
+                yesBtn.style.justifyContent = 'center';
+                yesBtn.style.alignItems = 'center';
+                yesBtn.style.transform = 'scale(1)'; // Reset transform to use width/height instead
+                noBtn.style.display = 'none';
+            }
+        });
+
+        yesBtn.addEventListener('click', () => {
+            successOverlay.style.display = 'flex';
+        });
+    </script>
+</body>
+</html>
